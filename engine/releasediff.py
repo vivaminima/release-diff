@@ -625,11 +625,11 @@ def result_line(report, extra=()):
 
 
 def closing_line(report):
-    """One line about Pro, only when the releases really differ."""
+    """One closing line, only when the releases really differ."""
     if not report["differ"]:
         return None
     verb = "differs" if report["differ"] == 1 else "differ"
-    return "%s %s. CHANGELOG draft and manifest check are in Pro." % (plural(report["differ"], "file"), verb)
+    return "%s %s." % (plural(report["differ"], "file"), verb)
 
 
 def render_text(report, show_all=False, full_hash=False):

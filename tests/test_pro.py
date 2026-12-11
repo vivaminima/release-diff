@@ -111,6 +111,7 @@ class Case(unittest.TestCase):
 
 
 class EngineTest(Case):
+    @unittest.skipUnless(os.path.exists(os.path.join(ROOT, "SHA256SUMS.txt")), "no SHA256SUMS.txt in this repository")
     def test_the_engine_is_the_free_release_diff_unchanged(self):
         package = rd.Package(ROOT)
         self.addCleanup(package.close)
